@@ -12,3 +12,12 @@ Design:
 - Configs should have their own classes, because many of the services share common configs like `[db]`
 - Configs should live in its own directory `st2::server::config`  (st2/server/config
 - Each config section should have its own config class `st2::server::config::db`, `st2::server::config::actionrunner`, etc
+
+Services:
+- TODO list all services
+
+Config Sections:
+- TODO list all config sections
+
+Service -> Config Section mapping:
+- TODO list all services and under each service list what config sections they depend on
