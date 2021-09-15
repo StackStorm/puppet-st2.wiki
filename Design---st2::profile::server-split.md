@@ -1,23 +1,58 @@
 This is a design document for splitting up `st2::profile::server`
 
-Goals:
+## Goals:
 - Split up `st2::profile::server` into individual services
 - Would like each service to be independent so that they can be installed/configured/managed individually
   - This is ideal for HA deployments / scaling where we might want only a select few services on a host, and maybe no MongoDB, etc.
 - To follow the pattern setup by other common/popular modules, move `st2::profile::*` into `st2::server::*` or other appropriate places
 
-Design:
+## Design:
 - There should be a top level `st2::server` class that can be an over-arching install of a "server" and its components (preferably selectable using variables)
 - Each service would have its own class, example `st2::server::actionrunner`, `st2::server::mongodb`
 - Configs should have their own classes, because many of the services share common configs like `[db]`
 - Configs should live in its own directory `st2::server::config`  (st2/server/config
 - Each config section should have its own config class `st2::server::config::db`, `st2::server::config::actionrunner`, etc
 
-Services:
-- TODO list all services
+## Services:
 
-Config Sections:
-- TODO list all config sections
+- st2actionrunner
+- st2api
+- st2auth
+- st2chatops
+- st2garbagecollector
+- st2notifier
+- st2rulesengine
+- st2scheduler
+- st2sensorcontainer
+- st2stream
+- st2timersengine
+- st2workflowengine
+
+## Config Sections:
+
+- system
+- coordination
+- database
+- messaging
+- api
+- auth
+- stream
+- webui
+- system_user
+- syslog
+- log
+- ssh_runner
+- sensorcontainer
+- rulesengine
+- actionrunner
+- notifier
+- exporter
+- garbagecollector
+- timersengine
+- workflow_engine
+- scheduler
+- resultstracker
+- keyvalue
 
 Service -> Config Section mapping:
 - TODO list all services and under each service list what config sections they depend on
