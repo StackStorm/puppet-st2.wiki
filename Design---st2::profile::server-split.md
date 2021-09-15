@@ -68,5 +68,33 @@ This is a design document for splitting up `st2::profile::server`
 - exporter ?
 
 
-# Service -> Config Section mapping:
-- TODO list all services and under each service list what config sections they depend on
+## Service -> Config Section mapping:
+
+### Common
+- system
+- coordination
+- database
+- messaging
+
+### System settings? Common?
+- system_user
+- syslog
+- log
+- ssh_runner (only actionrunner?)
+- keyvalue
+
+### Endpoint services, needed 1->1 for the services when running, but some settings needed by others (URLs?)
+- api
+- auth
+- stream
+- webui
+
+### Services 1 -> 1 config
+- actionrunner
+- garbagecollector
+- notifier
+- rulesengine
+- scheduler
+- sensorcontainer
+- timersengine
+- workflow_engine
