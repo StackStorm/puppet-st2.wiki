@@ -7,6 +7,7 @@ Goals:
 - To follow the pattern setup by other common/popular modules, move `st2::profile::*` into `st2::server::*` or other appropriate places
 
 Design:
+- There should be a top level `st2::server` class that can be an over-arching install of a "server" and its components (preferably selectable using variables)
 - Each service would have its own class, example `st2::server::actionrunner`, `st2::server::mongodb`
 - Configs should have their own classes, because many of the services share common configs like `[db]`
 - Configs should live in its own directory `st2::server::config`  (st2/server/config
