@@ -14,11 +14,11 @@ This is a design document for splitting up `st2::profile::server`
 - Each config section should have its own config class `st2::server::config::db`, `st2::server::config::actionrunner`, etc
 
 ## Services:
-
 - st2actionrunner
 - st2api
 - st2auth
 - st2chatops
+  - nodejs
 - st2garbagecollector
 - st2notifier
 - st2rulesengine
@@ -27,6 +27,11 @@ This is a design document for splitting up `st2::profile::server`
 - st2stream
 - st2timersengine
 - st2workflowengine
+- st2web
+  - nginx
+- RabbitMQ (common, but should be able to be setup on one node and not others)
+- MongoDB (common, but should be able to be setup on one node and not others)
+- Redis (common, but should be able to be setup on one node and not others)
 
 ## Config Sections:
 
@@ -63,5 +68,5 @@ This is a design document for splitting up `st2::profile::server`
 - exporter ?
 
 
-Service -> Config Section mapping:
+# Service -> Config Section mapping:
 - TODO list all services and under each service list what config sections they depend on
