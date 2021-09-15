@@ -2,6 +2,8 @@ This is a design document for splitting up `st2::profile::server`
 
 Goals:
 - Split up `st2::profile::server` into individual services
+- Would like each service to be independent so that they can be installed/configured/managed individually
+  - This is ideal for HA deployments / scaling where we might want only a select few services on a host, and maybe no MongoDB, etc.
 - To follow the pattern setup by other common/popular modules, move `st2::profile::*` into `st2::server::*` or other appropriate places
 
 Design:
